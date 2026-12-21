@@ -1,24 +1,17 @@
-#define WALLPAPER_SETTER
-#ifdef WALLPAPER_SETTER
+#pragma once
 
-#include <vector>
-#include <iostream>
 #include <filesystem>
-#include <thread>
-#include <stdlib.h>
-
-namespace fs = std::filesystem;
+#include <string>
+#include <vector>
 
 class WallpaperSetter {
+public:
+    void searchWallpapers();
+    bool setWallpaper(const std::string& imagePath);
+    const std::vector<std::string>& getWallpapers() const { return images; }
+
+    static std::filesystem::path getWallpapersDirectory();
+
 private:
     std::vector<std::string> images;
-public:
-    bool endWith(const std::string& str, const std::string& suffix); 
-    std::string getWallpapersDirectory();
-    std::vector<std::string> getWallpapers();
-
-    void searchWallpapers(); 
-    void setWallpaper(const std::string& imagePath);
 };
-
-#endif
