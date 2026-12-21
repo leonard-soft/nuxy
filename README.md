@@ -1,101 +1,101 @@
 # Nuxy
 
-Un gestor de fondos de pantalla simple para Linux, escrito en C++.
+A simple wallpaper manager for Linux, written in C++.
 
-Nuxy recorre automáticamente las imágenes de tu carpeta `~/wallpapers` y cambia el fondo cada 5 minutos usando [`feh`](https://github.com/derf/feh).
+Nuxy automatically cycles through the images in your `~/wallpapers` folder and changes the background every 5 minutes using [`feh`](https://github.com/derf/feh).
 
-## Características
+## Features
 
-- **Rotación automática**: cambia el wallpaper cada 5 minutos.
-- **Ligero**: implementación pequeña en C++, sin dependencias pesadas.
-- **Formatos soportados**: `.jpg`, `.jpeg` y `.png`.
-- **Carpeta fija y simple**: lee las imágenes desde `~/wallpapers`.
-- **Fondos de ejemplo incluidos**: el paquete incluye algunas imágenes en `src/static/`.
+- **Automatic rotation**: changes the wallpaper every 5 minutes.
+- **Lightweight**: small C++ implementation with no heavy dependencies.
+- **Supported formats**: `.jpg`, `.jpeg` and `.png`.
+- **Simple, fixed folder**: reads images from `~/wallpapers`.
+- **Sample wallpapers included**: the package ships with a few images in `src/static/`.
 
-## Cómo funciona
+## How it works
 
-1. Al iniciar, Nuxy escanea el directorio `~/wallpapers`.
-2. Guarda en memoria las rutas de los archivos con extensión `.jpg`, `.jpeg` o `.png`.
-3. Establece el primer fondo encontrado y continúa rotando en bucle.
-4. Entre cada cambio espera **5 minutos**.
+1. On startup, Nuxy scans the `~/wallpapers` directory.
+2. It stores in memory the paths of files with a `.jpg`, `.jpeg` or `.png` extension.
+3. It sets the first wallpaper found and keeps rotating in a loop.
+4. It waits **5 minutes** between each change.
 
-> Nota: el escaneo se realiza una sola vez al iniciar la aplicación (no detecta imágenes nuevas hasta reiniciar).
+> Note: the scan is performed only once when the application starts (new images are not detected until you restart it).
 
-## Requisitos
+## Requirements
 
 - Linux
-- `g++` (para compilar)
-- [`feh`](https://github.com/derf/feh) (para aplicar el fondo de pantalla)
+- `g++` (to compile)
+- [`feh`](https://github.com/derf/feh) (to apply the wallpaper)
 
-En sistemas basados en Arch Linux:
+On Arch Linux-based systems:
 
 ```bash
 sudo pacman -S gcc feh
 ```
 
-## Instalación
+## Installation
 
-### Opción 1: Compilar manualmente
+### Option 1: Build manually
 
-Desde la raíz del repositorio:
+From the repository root:
 
 ```bash
 g++ -O3 -o nuxy src/main.cpp src/app/App.cpp src/wallpaper_setter/WallpaperSetter.cpp
 ```
 
-Luego puedes ejecutarlo con:
+Then you can run it with:
 
 ```bash
 ./nuxy
 ```
 
-Si quieres instalarlo en el sistema:
+If you want to install it system-wide:
 
 ```bash
 sudo install -Dm755 nuxy /usr/bin/nuxy
 ```
 
-### Opción 2: Usar el `PKGBUILD` (Arch Linux)
+### Option 2: Use the `PKGBUILD` (Arch Linux)
 
-El repositorio incluye un archivo `PKGBUILD` para empaquetado en Arch Linux.
+The repository includes a `PKGBUILD` file for packaging on Arch Linux.
 
 ```bash
 makepkg -si
 ```
 
-El paquete instala el binario en `/usr/bin/nuxy` y copia fondos de ejemplo en `~/wallpapers`.
+The package installs the binary at `/usr/bin/nuxy` and copies sample wallpapers to `~/wallpapers`.
 
-## Uso
+## Usage
 
-1. Crea la carpeta de wallpapers (si no existe):
+1. Create the wallpapers folder (if it doesn't exist):
 
    ```bash
    mkdir -p ~/wallpapers
    ```
 
-2. Coloca tus imágenes (`.jpg`, `.jpeg`, `.png`) dentro de `~/wallpapers`.
+2. Place your images (`.jpg`, `.jpeg`, `.png`) inside `~/wallpapers`.
 
-3. Ejecuta Nuxy:
+3. Run Nuxy:
 
    ```bash
    nuxy
    ```
 
-Nuxy se quedará corriendo y cambiará el fondo cada 5 minutos.
+Nuxy will keep running and change the wallpaper every 5 minutes.
 
-### Ejecutarlo en segundo plano
+### Running it in the background
 
 ```bash
 nuxy &
 ```
 
-Para detenerlo:
+To stop it:
 
 ```bash
 pkill nuxy
 ```
 
-## Estructura del proyecto
+## Project structure
 
 ```text
 .
@@ -119,14 +119,14 @@ pkill nuxy
         └── dark-gray.jpg
 ```
 
-## Notas
+## Notes
 
-- Nuxy busca imágenes solo en el nivel superior de `~/wallpapers` (no recorre subcarpetas).
-- El intervalo de cambio está fijado en 5 minutos (definido en el código).
-- La implementación actual usa `feh` para establecer el fondo, por lo que funciona mejor en entornos donde `feh` es compatible con el gestor de ventanas/escritorio.
-- En `src/wallpaper_setter/WallpaperSetter.cpp` hay rutas de transición hardcodeadas (`/home/liux/wallpapers/nuxy/...`), lo que puede requerir ajuste si quieres usar esa transición en tu equipo.
+- Nuxy only looks for images at the top level of `~/wallpapers` (it does not traverse subfolders).
+- The change interval is fixed at 5 minutes (defined in the code).
+- The current implementation uses `feh` to set the background, so it works best in environments where `feh` is compatible with the window manager/desktop.
+- In `src/wallpaper_setter/WallpaperSetter.cpp` there are hardcoded transition paths (`/home/liux/wallpapers/nuxy/...`), which may need to be adjusted if you want to use that transition on your machine.
 
-## Licencia
+## License
 
-Este proyecto está bajo la licencia [MIT](./LICENSE).  
+This project is licensed under the [MIT](./LICENSE) license.  
 Copyright (c) 2024 leonard-soft.
