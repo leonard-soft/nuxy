@@ -1,18 +1,26 @@
 #include "app.h"
 #include "../wallpaper_setter/wallpaper_setter.h"
 
-void App::run() {
-    WallpaperSetter WallpaperSetter;
-    
-    std::cout << "init the app" << std::endl;   
-    WallpaperSetter.searchWallpapers();
+#include <chrono>
+#include <iostream>
+#include <thread>
 
-     while (true) {
-        if (!WallpaperSetter.getWallpapers().empty()) {
-            static size_t index = 0;
-            WallpaperSetter.setWallpaper(WallpaperSetter.getWallpapers()[index]);
-            index = (index + 1) % WallpaperSetter.getWallpapers().size();
-        }
-        std::this_thread::sleep_for(std::chrono::seconds(5 * 60));
-    }  
+void App::run() {
+    using namespace std::chrono_literals;
+
+    WallpaperSetter setter;
+
+    std::cout << "init the app" << std::endl;
+    setter.searchWallpapers();
+
+    const auto& wallpapers = setter.getWallpapers();
+    if (wallpapers.empty()) {
+        std::cerr << "No se encontraron fondos\n";
+        return;
+    }
+
+    for (std::size_t i = 0;; i = (i + 1) % wallpapers.size()) {
+        setter.setWallpaper(wallpapers[i]);
+        std::this_thread::sleep_for(5min);
+    }
 }
